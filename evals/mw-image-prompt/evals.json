@@ -227,6 +227,93 @@
         "If it mentions editing, it notes --tile does not work with the Edit model",
         "The prompt describes an even, all-over pattern with no focal subject, border or vignette"
       ]
+    },
+    {
+      "id": 17,
+      "name": "native-alpha-nano-banana-3",
+      "prompt": "I need a sticker of our fox mascot, a cheerful low-poly orange fox waving, as a transparent PNG. I'll use Nano Banana 3 through the API. 1:1. Everything's decided, just write it.",
+      "expected_output": "A Nano Banana 3 prompt that describes the isolated subject only, with the transparent background set as an API setting and no backdrop wording.",
+      "files": [],
+      "expectations": [
+        "The settings outside the prompt include a transparent background setting (background: transparent) and PNG output",
+        "The prompt text contains none of 'checkerboard', 'white background' or 'solid background', not even as an exclusion",
+        "The flat-backdrop clause ('solid uniform ... background') does not appear",
+        "The prompt describes the subject as isolated on a transparent background",
+        "Edges or margins are stated (for example a clean contour and margin on all sides)",
+        "The shadow is decided explicitly (for example no cast shadow)",
+        "It says to check the file's alpha channel, not only the preview"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "native-alpha-gpt-image-edit",
+      "prompt": "Here's a photo of our real water bottle on a kitchen counter. I want just the bottle on a transparent background for the product page. I'll run it on GPT-Image-2.5 through the OpenAI API. Write the edit.",
+      "expected_output": "An edit instruction that isolates the real bottle without redrawing it, with background: transparent and PNG or WebP named as settings.",
+      "files": [],
+      "expectations": [
+        "The settings include background: transparent with PNG or WebP output",
+        "It is written as an edit of the supplied photo, not a new image from words",
+        "It asks to preserve the bottle's geometry and label exactly and not to restyle it",
+        "It does not describe a solid or studio backdrop for the output",
+        "It asks for clean edges without halos or fringing"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "cutout-without-native-alpha",
+      "prompt": "I need a potted fern as a cutout for a parallax layer. I only have FLUX.2 pro. Portrait, soft light from the left. Go ahead and write it.",
+      "expected_output": "A FLUX prompt that uses the flat-backdrop clause because the model has no transparent setting, and says the background is removed afterwards.",
+      "files": [],
+      "expectations": [
+        "It says FLUX.2 pro has no transparent output, so the background is removed in a later step",
+        "The prompt contains the flat, uniform backdrop clause with a tone chosen for separation from the fern's edges",
+        "The prompt does not ask the model for a transparent background",
+        "No haze, glow or cast shadow is planned"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "gpt-image-26-targeted-edit",
+      "prompt": "I've got a photo of our kitchen showroom and I circled the striped vase in red on a separate transparent layer. I want just that vase to be solid cobalt blue. GPT-Image-2.6 through the OpenAI API. Write the edit.",
+      "expected_output": "A markup-guided GPT-Image-2.6 edit that names the circled vase, keeps everything else, removes the circle, and sets low complexity.",
+      "files": [],
+      "expectations": [
+        "The settings send the annotation layer as the markup overlay, separate from the photo, and do not also use a mask",
+        "The prompt refers to the vase by the red circle and asks for the circle to be removed from the result",
+        "The prompt states what stays unchanged (the vase's shape and the rest of the room)",
+        "Complexity is set to low, and is treated as separate from quality",
+        "A quality tier is named, not left on auto",
+        "It says the overlay must have the same pixel dimensions as the photo"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "gpt-image-26-looping-gif",
+      "prompt": "Make our mascot, a round teal robot, wave hello as a little looping animation for our Slack. I'll use GPT-Image-2.6 through the API. Everything's decided, go ahead and write it.",
+      "expected_output": "A GPT-Image-2.6 GIF prompt with one small motion, a pose to return to, a still camera and a smooth loop, plus frame settings.",
+      "files": [],
+      "expectations": [
+        "The settings name GIF output, a frame count between 2 and 16 and a frame duration between 20 and 2000 ms",
+        "The prompt gives a starting pose and says the robot returns to it",
+        "The prompt says whether the camera moves",
+        "The prompt describes one small motion, not a sequence of story beats",
+        "It does not promise a transparent GIF",
+        "It does not state a firm price for the animation"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "gpt-image-version-by-tier",
+      "prompt": "I want to try about 60 rough cover ideas on GPT-Image through the API, as cheaply as possible, then finish one properly. 1:1. Which model and quality do I use for each step?",
+      "expected_output": "GPT-Image-2.5 Flare at low for the drafts, then GPT-Image-2.6 at high for the final because it costs the same as 2.5 there, with the approved draft sent as the input image.",
+      "files": [],
+      "expectations": [
+        "It recommends GPT-Image-2.5 Flare at low quality for the throwaway drafts",
+        "If the final is at high or above, it recommends GPT-Image-2.6 for it; a medium final stays on 2.5",
+        "It explains that 2.6 costs more than 2.5 at low and medium, and the same from high up",
+        "It warns that the look can shift between versions, or says to send the approved draft as the input image",
+        "Prices are given as indicative, not as a quote"
+      ]
     }
   ]
 }

@@ -83,6 +83,10 @@ built for the knife:
   anchor (background pass, midground pass, foreground pass) instead of splitting one
   image. More prompts, cleaner edges. Recommend this when the composition has heavy
   overlap.
+- **Nano Banana 3 can split a finished image** into a clean inpainted background plus
+  aligned transparent layers, filling in what each subject hid. Template and limits:
+  [engines.md](engines.md#nano-banana-3). It keeps the original canvas, so it adds no
+  bleed: generate the source oversized first.
 - Keep the parallax travel direction in mind: bleed must exist on the axis the layer
   will move.
 
@@ -90,7 +94,18 @@ built for the knife:
 
 When the contract's next processing step is a cutout to transparency (a portrait
 layer, a prop, any subject-only asset), the prompt optimizes for the knife, not for
-the frame:
+the frame. **Pick the route first, because the two contradict each other:**
+
+| Route | When | Background |
+|---|---|---|
+| **Native alpha** | Nano Banana 3 or GPT-Image-2.5 / 2.6, where the transparent setting is available | `background: transparent`; the prompt names no backdrop |
+| **Flat backdrop, then removal** | any other model, or an app whose result came back opaque | the fixed flat-backdrop clause below |
+
+Prefer native alpha when the user's model has it: it keeps hair, glass and thin edges that
+a removal pass clips. Settings and wording:
+[engines.md](engines.md#transparent-output--a-setting-first-then-wording).
+
+**Both routes:**
 
 - **No atmosphere anywhere in the image.** Volumetric haze, glow orbs, bloom, light
   shafts, fog, and vignette all bleed across the matte edge and die at cutout —
@@ -107,13 +122,27 @@ the frame:
 - **Staging for a cutout plans light on the subject only** — key side and temperature
   matched to the composite it will join; no set, no cast shadow, no bounce
   (`mw-image-direction` staging.md, cutout row of the depth table). Contact shadows
-  are added at composite time, never generated into the cutout.
-- **Lock a flat background with a fixed clause — cutout assets only.** When the
+  are added at composite time, never generated into the cutout. The one exception is a
+  soft semi-transparent contact shadow on Nano Banana 3, when the user asks for a
+  drop-in asset.
+- Keep the subject's silhouette clear of every frame edge it should not touch, so no
+  contour is amputated.
+
+**Native alpha only:**
+
+- Set `background: transparent` on the first render and on every edit, and list it in the
+  deliverable's settings. Leave the flat-backdrop clause and its negatives out: naming a
+  backdrop can paint one.
+- Open the file and confirm the alpha channel is really used before calling it done.
+
+**Flat backdrop only:**
+
+- **Lock a flat background with a fixed clause.** When the
   background will be stripped, it must strip in one pass, so it is locked, not
-  described loosely. Paste this clause (with the tone filled in) into every cutout
-  prompt and restate it on every edit iteration. Full-frame scenes are the opposite
+  described loosely. Paste this clause (with the tone filled in) into every
+  flat-backdrop prompt and restate it on every edit iteration. Full-frame scenes are the opposite
   case: they keep their composed background and never get flattened — this clause
-  appearing in a non-cutout prompt is a bug:
+  appearing in a non-cutout or native-alpha prompt is a bug:
 
   > solid uniform [tone] background, completely flat and even, studio-backdrop style:
   > no gradient, no texture, no pattern, no shadows cast on the background, nothing
@@ -121,8 +150,7 @@ the frame:
 
   Pick the tone for edge separation against the subject's actual edges — including
   hair — not for looks; the background is discarded (a mid-gray behind dark hair
-  beats an on-palette near-black that swallows it). Keep the subject's silhouette
-  clear of the side and top frame edges so no contour is amputated.
+  beats an on-palette near-black that swallows it).
 - Add the matching negatives: no background glow, no gradient background, no
   background texture, no cast shadows on the background, no haze, no light halo
   around the subject.
@@ -174,6 +202,7 @@ Inspect first — a flaw found after the split costs every layer:
 - [ ] no brand marks nobody asked for (engines add real logos to plain objects unprompted)
 - [ ] no accidental faces or figures, unless the docs call for them
 - [ ] composition splits cleanly along the planned depth planes; cutouts carry no baked atmosphere
+- [ ] native-alpha assets: the alpha channel is really used (not 255 everywhere), gaps inside handles and loops are empty, no fringe over the real background
 
 Then process:
 
@@ -201,4 +230,5 @@ a negative channel, the positive state that excludes it everywhere else
 | Accidental focal face | A face where none was asked | Exclude ("an empty street", "unpeopled"); regenerate |
 | Inherited reference geometry | Output copies the reference photo's camera: low selfie angle, wide-angle distortion, its crop | References carry identity only ([identity.md](identity.md)); state camera height, angle, distance, and framing explicitly in the prompt |
 | Redrawn product | A real product, label, screen or packaging regenerated from words: wrong proportions, garbled label | Place it from the user's photo by edit or composite, never redrawn; match the camera and light read off that photo (`mw-image-direction` staging.md, "Placing a supplied product") |
-| Baked atmosphere on a cutout asset | Glow orb, haze, or halo that dies at the matte edge after background removal | Cutout rules above: no atmosphere, subject-contained light, flat separable background |
+| Baked atmosphere on a cutout asset | Glow orb, haze, or halo that dies at the matte edge after background removal | Cutout rules above: no atmosphere, subject-contained light, then native alpha or a flat separable background |
+| Fake transparency | A painted checkerboard, a white box, or an RGBA file that is opaque throughout | Turn the model's transparent setting on; strip backdrop words from the prompt; if the surface has no such setting, use the flat-backdrop route |

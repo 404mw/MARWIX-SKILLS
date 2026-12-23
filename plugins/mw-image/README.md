@@ -101,10 +101,12 @@ checklist that gates shipping. Every line is tagged with where it came from — 
 words, your project's docs, or a proposal you can accept in one word.
 
 Then it writes the prompt **for the model you'll actually use**. ChatGPT
-(GPT-Image-2.5), Gemini (Nano Banana), Midjourney, FLUX, Seedream, Ideogram, Recraft,
+(GPT-Image), Gemini (Nano Banana), Midjourney, FLUX, Seedream, Ideogram, Recraft,
 Qwen — each family wants a different encoding: sentences or labeled sections, a
 negative field or positive restatement, parameters or settings. The brief stays the
-same and the encoding changes. A model it doesn't know gets safe defaults, flagged as a
+same and the encoding changes. For a cutout it uses the model's own transparent
+background where there is one (Nano Banana 3, GPT-Image-2.5 and 2.6) and a flat, removable
+backdrop where there isn't. A model it doesn't know gets safe defaults, flagged as a
 calibration pass.
 
 It brings **no style of its own**, deliberately. If you chose a direction with
@@ -128,7 +130,11 @@ and on Claude's web, desktop and mobile apps.
 Takes a finished prompt, calls the endpoint for the model it names, saves every image
 beside a JSON sidecar recording model, settings, seed and request id, then converts
 approved masters to WebP/AVIF. It chooses nothing — model, size and prompt all arrive
-from upstream.
+from upstream. GPT-Image and Nano Banana 3 can render on a transparent background, and
+the script checks that the alpha channel in the result is real. GPT-Image-2.5
+handles the `low` and `medium` quality tiers, where it is much cheaper; 2.6 takes `high`
+and above at the same price, plus the jobs only it can do, such as a looping GIF or an
+editable SVG.
 
 Generation spends your money, so it runs only on an explicit request and states provider,
 model, size, count and estimated cost before each batch. If something it needs is missing,
@@ -255,7 +261,7 @@ for the WebP/AVIF conversion, and **at least one provider key in the environment
   [fal.ai/dashboard/keys](https://fal.ai/dashboard/keys) (`API` scope), then `setx FAL_KEY
   "<key>"` on Windows or `export FAL_KEY="<key>"` in your shell profile.
 - **`OPENAI_API_KEY`** *(optional)* — only for `--provider openai`, which reaches
-  GPT-Image-2.5 through OpenAI's own API rather than fal's hosted copy. Create a project
+  GPT-Image-2.5 and 2.6 through OpenAI's own API rather than fal's hosted copy. Create a project
   key at [platform.openai.com/api-keys](https://platform.openai.com/api-keys) and set it
   the same way. Skip it if you're happy generating on fal.
 

@@ -58,6 +58,9 @@ lighting, background, all text — plus any destiny clause, e.g. the flat-backdr
 clause for cutouts] exactly as in the input image.
 ```
 
+A native-alpha cutout has no backdrop to preserve: write "keep the silhouette and
+transparency intact" and set `background: transparent` again on the edit.
+
 - **Restate the full preserve list every pass.** Preservation does not carry over
   between edits; whatever is not restated drifts.
 - **The change is a measurement, not a mood.** "Lower the camera to chest height and
@@ -72,14 +75,16 @@ clause for cutouts] exactly as in the input image.
 
 - **Chat apps (ChatGPT, Gemini).** Edit in the same conversation, with the image to
   change attached or selected. Where the app offers a select-area tool, scope the
-  change with it — the region does the job of a mask. A new chat loses the image as
-  context.
+  change with it — the region does the job of a mask. In ChatGPT you can also draw on the
+  image: name the mark in the prompt and ask for it to be removed. A new chat loses the
+  image as context, unless it was saved as a reference image in ChatGPT.
 - **Midjourney.** *Vary (Subtle)* for small drift, *Vary (Region)* or the Edit model to
   change one area, the Edit model with references to re-stage a subject. Inpainting or
   outpainting an HD image downscales the result to SD; fix composition before going HD.
 - **APIs.** The model's edit endpoint with the input image, plus a mask where the model
-  takes one — the only way to scope an edit to an exact region. Reuse the seed where
-  the model has one.
+  takes one — the only hard boundary for an edit. GPT-Image also takes a markup overlay
+  (engines.md), and on 2.6 set `complexity: low` for a one-detail edit. Reuse the seed
+  where the model has one.
 
 ## Common failures across both modes
 

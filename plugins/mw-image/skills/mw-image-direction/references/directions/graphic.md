@@ -8,8 +8,9 @@ the grid matters more than the lens. State shapes, edge quality (crisp vector ed
 spread, misregistration) and how many colors exactly. Image models blur flat styles
 toward soft 3D shading; "flat color fills, no gradients, no shading" stated as the
 positive state ("each shape one solid color") holds better. Where the user needs a
-true vector file, Recraft's V4 Vector and V4 Pro Vector variants output SVG; every other
-model (and Recraft's raster variants) outputs pixels.
+true vector file, Recraft's V4 Vector and V4 Pro Vector variants output SVG, and so does
+GPT-Image-2.6 through its API; most other models (and Recraft's raster variants) output
+pixels.
 
 **Fields.** *Palette* hexes are approximate starting points: a brand's mandated colors
 replace the nearest role, and the rest are tuned around them. *Staging depth* names the
@@ -60,7 +61,8 @@ sites, documentation. **Not for:** luxury, emotional storytelling, photoreal pro
     (left to right or top to bottom), two or three colors plus gray. The data and
     labels come from the user and are checked; the model draws the frame, and exact
     numbers and words are set in the editor.
-- **Engines:** Recraft V4 Vector (or V4 Pro Vector) when an SVG is needed. GPT-Image and
+- **Engines:** Recraft V4 Vector (or V4 Pro Vector) when an SVG is needed, or GPT-Image-2.6
+  with SVG output when it carries exact words. GPT-Image and
   Ideogram for scenes with labels. Midjourney — `--s` low, or it adds texture and depth.
   Nano Banana — describe shapes and color count in sentences.
 - **Slop risks:** the big-limbed faceless corporate figure with purple skin, floating

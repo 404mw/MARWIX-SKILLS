@@ -25,7 +25,7 @@ itself. "Use the reference's framing" is how selfie geometry ends up in a final.
   reference photos' background, clothing, lighting, or phone-selfie perspective" +
   positive camera, pose, lighting, wardrobe, and background clauses.
 - **A reference role other than identity must be named, and only some families take
-  one.** GPT-Image-2.5 accepts an input assigned as style, clothing or background —
+  one.** GPT-Image accepts an input assigned as style, clothing or background —
   OpenAI's own instruction is to *"identify each input by number and purpose"* and then
   say how they combine. Midjourney splits roles by syntax instead: `--sref` carries
   style only, and on V8.1/V8.2 the Edit model takes up to four references for subjects
@@ -112,8 +112,8 @@ and duplicate it **verbatim** into every prompt — paraphrase is drift:
 ## Edits and drift
 
 - Every edit iteration restates the **full preserve list** — face, features,
-  expression, camera, framing, palette, plus the destiny clauses (the flat-backdrop
-  clause for cutouts). Preservation never carries over between edits.
+  expression, camera, framing, palette, plus the destiny clauses (for
+  cutouts, the flat-backdrop clause or the transparent setting, whichever route is in use). Preservation never carries over between edits.
 - Chain at most ~3 edits off any base; likeness mutates one generation at a time.
   When it wanders, re-base from the frozen canonical references, never from the
   latest output.

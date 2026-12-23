@@ -256,7 +256,7 @@ at thumbnail size:
    regress to their generic look. The style block is the guardrail; every prompt
    carries it.
 2. **Keyword-soup prompting.** Comma tags and "8k, trending" actively degrade Nano
-   Banana and other reasoning engines. GPT-Image-2.5 is format-agnostic and takes
+   Banana and other reasoning engines. GPT-Image is format-agnostic and takes
    labeled sections or tags happily — but quality-token padding is noise on every
    family. Per-family formats: engines.md.
 3. **Re-rolling instead of editing.** Fixing one detail by regenerating re-rolls

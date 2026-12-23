@@ -75,7 +75,7 @@ Lighting              one soft window light from camera-left, gentle shadows    
 Palette & grade       warm off-white and pale wood; the only saturated color is the
                       #3B5BDB headline                                               [user]
 In-image text         "3 DAYS → 20 MIN"                                              [user]
-Where it's generated  GPT-Image-2.5 in ChatGPT                                       [user]
+Where it's generated  GPT-Image-2.6 in ChatGPT                                       [user]
 Ratio & size          1:1                                                            [proposed → accepted]
 Lock level            L2                                                             [proposed → accepted]
 Budget                standard quality; no final-tier render                         [proposed → accepted]
@@ -86,7 +86,7 @@ Constraints           banned: watermark, signature, extra text, extra logos, rea
 
 ### Asset 1 — `launch-onboarding-cover.png`, LinkedIn post image
 
-**Where to generate:** GPT-Image-2.5 in ChatGPT. Paste the prompt as one message and
+**Where to generate:** GPT-Image-2.6 in ChatGPT. Paste the prompt as one message and
 ask for it to be used as written.
 
 **Prompt** — labeled sections, the GPT-Image family's preferred shape for a brief with
@@ -142,7 +142,7 @@ direct instruction is the text hard stop, which OpenAI's guidance sanctions for 
 - [ ] alt text: "A thick stapled onboarding checklist beside a kitchen timer set to
       20 minutes, under the headline '3 days → 20 min'."
 
-**Anchor block to reuse** — tuned on **GPT-Image-2.5**; valid only on that family.
+**Anchor block to reuse** — tuned on **GPT-Image-2.6**; valid only on that family.
 It keeps the light's quality and leaves its side and the camera to each image, so a
 later three-quarter shot does not inherit "from camera-left, seen from above":
 

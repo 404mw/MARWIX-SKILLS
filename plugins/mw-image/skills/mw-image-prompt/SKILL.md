@@ -1,6 +1,6 @@
 ---
 name: mw-image-prompt
-description: Plan an image with the user and write the prompts for it — site scene art, backgrounds, parallax layers, social covers, concept illustrations, carousels, infographics, recurring-character scenes, thumbnails. Use whenever the user wants an image, artwork, scene art, brand imagery, or a post image planned or prompted, even if they don't name this skill and even when the idea is rough or one line ("make it pop", "something for the launch"). It reasons about the ask, asks one batch of questions carrying its own suggestions, locks a brief, then writes prompts encoded for the model the user will generate with — GPT-Image-2.5 (ChatGPT), Nano Banana (Gemini), Midjourney, FLUX, Seedream, Ideogram, Recraft, Qwen or any other. Plans and writes prompts; does not generate images. Not for SVG, icon or CSS code, charts, or diagrams drawn in code.
+description: Plan an image with the user and write the prompts for it — site scene art, backgrounds, parallax layers, social covers, concept illustrations, carousels, infographics, recurring-character scenes, thumbnails. Use whenever the user wants an image, artwork, scene art, brand imagery, or a post image planned or prompted, even if they don't name this skill and even when the idea is rough or one line ("make it pop", "something for the launch"). It reasons about the ask, asks one batch of questions carrying its own suggestions, locks a brief, then writes prompts encoded for the model the user will generate with — GPT-Image (ChatGPT, OpenAI), Nano Banana (Gemini), Midjourney, FLUX, Seedream, Ideogram, Recraft, Qwen or any other. Plans and writes prompts; does not generate images. Not for hand-written SVG, icon or CSS code, charts, or diagrams drawn in code.
 argument-hint: "[the rough idea, or what the image is for]"
 ---
 
@@ -191,7 +191,8 @@ Each rule has one home; the link is where its detail lives.
   background — is named explicitly, and only where the model supports it.
   [identity.md](references/identity.md)
 - **Atmosphere belongs to whole frames.** Cutout-destined assets get subject-contained
-  light and the flat-backdrop clause. [scenes.md](references/scenes.md#cutout-destined-assets-subjects-that-will-be-background-removed)
+  light, then one of two routes: the model's transparent setting where it has one (Nano
+  Banana 3, GPT-Image-2.5 and 2.6), or the flat-backdrop clause. Never both. [scenes.md](references/scenes.md#cutout-destined-assets-subjects-that-will-be-background-removed)
 - **Exact text in quotes**, with typography and placement named, whenever the mode
   allows text.
 - **Constraints come in two buckets.** Banned content is phrased per family; process
@@ -209,12 +210,13 @@ Each rule has one home; the link is where its detail lives.
 Open with the **confirmed brief**, every line tagged. Then, per asset:
 
 1. **File name or placement.**
-2. **Where to generate** — model and surface: "GPT-Image-2.5 in ChatGPT",
+2. **Where to generate** — model and surface: "GPT-Image-2.6 in ChatGPT",
    "Midjourney V8.2 on the web app", "FLUX.2 pro via API".
 3. **The prompt**, in one copyable code block, encoded for that family: anchor block
    plus scene clause; parameters inline where the model takes them (Midjourney).
-4. **Settings outside the prompt** — ratio or size, quality tier, count, each
-   reference with its role — only the ones that surface actually has.
+4. **Settings outside the prompt** — ratio or size, quality tier, count, transparent
+   background for a native-alpha cutout, complexity and SVG or GIF output on GPT-Image-2.6, each reference with its role — only the ones
+   that surface actually has.
 5. **Constraints**, as phrased for that family.
 6. **One or two labeled variations** — composition or camera only, never style. With
    a staging block, vary the placement inside the frame or the instant; a camera
